@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AmbientCanvas, type AmbientCanvasHandle } from './components/AmbientCanvas';
+import { GiftBoxSection } from './components/GiftBoxSection';
 import {
   ClosingSection,
   FarewellScreen,
@@ -79,6 +80,10 @@ export default function App() {
     setStage((current) => transitionStage(current, 'OPEN_HEART'));
   };
 
+  const handleGiftOpenBurst = (origin: { x: number; y: number }) => {
+    canvasRef.current?.triggerHeartBurst(origin.x, origin.y, 42);
+  };
+
   const handleCloseWithSmile = (origin: { x: number; y: number }) => {
     canvasRef.current?.triggerHeartBurst(origin.x, origin.y, 36);
     setStage((current) => transitionStage(current, 'CLOSE_WITH_SMILE'));
@@ -130,6 +135,7 @@ export default function App() {
                   instantReveal={instantReveal}
                 />
                 <SpecialHighlightSection />
+                <GiftBoxSection onGiftOpenBurst={handleGiftOpenBurst} />
                 <FinalApologySection />
                 <ClosingSection onCloseWithSmile={handleCloseWithSmile} />
               </div>

@@ -156,13 +156,79 @@
   animation: romanticFadeUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes giftEmergeGrow {
+  0% {
+    opacity: 0;
+    transform: translateY(-130px) scale(0.14);
+  }
+  28% {
+    opacity: 0.92;
+    transform: translateY(-68px) scale(0.42);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-12px) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-gift-emerge {
+  transform-origin: top center;
+  animation: giftEmergeGrow 1350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes giftFloatOutPop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 42px) scale(0.14) rotate(-14deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(var(--tx-mid, 0px), -14px) scale(0.68) rotate(7deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(var(--tx-end, 0px), -44px) scale(1.08) rotate(-4deg);
+  }
+  100% {
+    opacity: 0.96;
+    transform: translate(var(--tx-end, 0px), -50px) scale(1) rotate(0deg);
+  }
+}
+
+.animate-gift-pop-out {
+  animation: giftFloatOutPop 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sorryItemGrow {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.62);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-sorry-grow {
+  transform-origin: top center;
+  animation: sorryItemGrow 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .ambient-aura,
   .typing-caret,
-  .animate-fade-up {
+  .animate-fade-up,
+  .animate-gift-emerge,
+  .animate-gift-pop-out,
+  .animate-sorry-grow {
     animation: none;
   }
   .btn-heart-glow::before {

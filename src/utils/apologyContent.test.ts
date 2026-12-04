@@ -16,9 +16,23 @@ test('canonical copy matches all required prompt messages verbatim', () => {
   assert.equal(APOLOGY_COPY.welcome.cta, 'Open My Heart ❤️');
   assert.equal(APOLOGY_COPY.mainMessageParagraphs.length, 4);
   assert.match(APOLOGY_COPY.mainMessageParagraphs[0], /7\.5\/10/);
+  assert.match(APOLOGY_COPY.mainMessageParagraphs[0], /as a joke only/i);
   assert.equal(APOLOGY_COPY.mainMessageParagraphs[1], 'I want to tell you something honestly...');
   assert.match(APOLOGY_COPY.mainMessageParagraphs[2], /100\/100 in my eyes/);
   assert.match(APOLOGY_COPY.mainMessageParagraphs[3], /take responsibility for my mistake/);
+  assert.match(APOLOGY_COPY.giftBox.rosesTitle, /Roses/i);
+  assert.match(APOLOGY_COPY.giftBox.chocolatesTitle, /Chocolates/i);
+  assert.doesNotMatch(
+    `${APOLOGY_COPY.giftBox.closedIntro} ${APOLOGY_COPY.giftBox.boxLabel} ${APOLOGY_COPY.giftBox.boxClosedTitle} ${APOLOGY_COPY.giftBox.boxSubnote}`,
+    /rose|chocolate|🌹|🍫/i,
+    'closed box labels must not spoil what is inside before opening'
+  );
+  assert.ok(APOLOGY_COPY.giftBox.sorryWithEmojis.length >= 12);
+  assert.ok(
+    APOLOGY_COPY.giftBox.sorryWithEmojis.every(
+      (item) => item.emoji.length > 0 && /sorry|forgive/i.test(item.message)
+    )
+  );
   assert.equal(
     APOLOGY_COPY.highlight.fullStatement,
     '7.5/10 was my mistake. 100/100 is how I see you. ❤️'
